@@ -1,0 +1,9 @@
+services:
+  ticker-summarization:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    volumes:
+      - ./src:/app/src/
+      - ./config:/app/config/
+      - ./output:/app/output/
