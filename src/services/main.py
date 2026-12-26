@@ -38,7 +38,6 @@ if __name__ == "__main__":
         ticker_performance_df = get_ticker_performance(
             ticker_str=ticker_str,
             past_period_months=config.past_period_months,
-            recent_period_days=config.recent_period_days,
         )
         summary_df = pd.concat(objs=(summary_df, ticker_performance_df))
 

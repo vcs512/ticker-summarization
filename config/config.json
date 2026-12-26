@@ -1,5 +1,4 @@
 {
   "tickers": ["SPY", "BTC-USD"],
-  "past_period_months": 6,
-  "recent_period_days": 5
+  "past_period_months": 1
 }

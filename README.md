@@ -20,9 +20,8 @@ docker compose build
 docker compose run --rm ticker-summarization
 ```
 
-The script fetches performance data over configurable long-term and
-short-term windows for the configured tickers and saves the summary
-as a CSV file.
+The script fetches performance data over configurable month time window for the
+configured tickers and saves the summary as a CSV file.
 
 ### Output
 
@@ -36,8 +35,6 @@ Results are written to `output/YYYY_MM_DD.csv` with the following columns:
 | TICKER | Stock ticker symbol |
 | CURRENT PRICE | Latest available price |
 | {past_period_months}-MONTH (%) | Price change over the past_period_months window |
-| {recent_period_days}-DAY (%) | Price change over the recent_period_days window |
-| {recent_period_days}-DAY / {past_period_months}-MONTH (%) | Ratio of short-term to long-term variation |
 
 ### Configuration
 
@@ -47,14 +44,12 @@ Configuration is read from `config/config.json`. The expected payload:
 |-------|------|-------------|
 | `tickers` | `list[str]` | Stock ticker symbols to summarize |
 | `past_period_months` | `int` | Long-term window in months |
-| `recent_period_days` | `int` | Short-term window in trading days |
 
 Example:
 
 ```json
 {
   "tickers": ["SPY", "BTC-USD"],
-  "past_period_months": 6,
-  "recent_period_days": 5
+  "past_period_months": 6
 }
 ```

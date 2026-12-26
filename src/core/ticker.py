@@ -36,7 +36,6 @@ def compute_variation(
 def get_ticker_performance(
     ticker_str: str,
     past_period_months: int,
-    recent_period_days: int,
 ) -> pd.DataFrame:
     """Calculate performance metrics for a given ticker.
 
@@ -46,11 +45,10 @@ def get_ticker_performance(
     Args:
         ticker_str: Stock ticker symbol.
         past_period_months: Long-term window in months.
-        recent_period_days: Short-term window in trading days.
 
     Returns:
-        pd.DataFrame: DataFrame with a single row containing ticker,
-        current price, long/short-term variations, and ratio.
+        pd.DataFrame: DataFrame with a single row containing ticker, current
+            price and historic term variations.
     """
     ticker = yf.Ticker(ticker=ticker_str)
     period_str = f"{past_period_months}mo"
@@ -58,26 +56,15 @@ def get_ticker_performance(
 
     current_price = ticker.fast_info["last_price"]
 
-    price_recent_ago = ticker_df["Close"].iloc[-(recent_period_days + 1)]
-    var_recent = compute_variation(
-        current_price=current_price, historical_price=price_recent_ago
-    )
-
     price_past_ago = ticker_df["Close"].iloc[0]
     var_past = compute_variation(
         current_price=current_price, historical_price=price_past_ago
     )
 
-    past_to_recent_ratio = var_recent / abs(var_past) * 100
-
     result = {
         "TICKER": ticker_str,
         "CURRENT PRICE": float(current_price),
         f"{past_period_months}-MONTH (%)": float(var_past),
-        f"{recent_period_days}-DAY (%)": float(var_recent),
-        f"{recent_period_days}-DAY / {past_period_months}-MONTH (%)": float(
-            past_to_recent_ratio
-        ),
     }
     result = {k: [v] for k, v in result.items()}
     return pd.DataFrame(data=result).round(decimals=3)
